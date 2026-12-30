@@ -3,10 +3,10 @@ const express = require('express');
 
 // --- НАЛАШТУВАННЯ БОТА ---
 const BOT_CONFIG = {
-  host: 'твій_сервер.aternos.me', // Впишіть IP або домен сервера
-  port: 25565,                     // Впишіть порт сервера
-  username: 'AFK_Bot_2026',        // Нікнейм бота
-  version: '1.21.11'               // Версія Minecraft
+  host: 'zevy-smp.aternos.me',
+  port: 27252,
+  username: 'AFK_Bot_2026',
+  version: '1.21.11'
 };
 
 // --- ВЕБСЕРВЕР ("БУДИЛЬНИК" ДЛЯ RENDER) ---
@@ -14,7 +14,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.get('/', (req, res) => {
-  res.send('Бот для 1.21.11 активний і стрибає!');
+  res.send('Бот для zevy-smp активний і стрибає!');
 });
 
 app.listen(PORT, () => {
@@ -28,10 +28,11 @@ function createBot() {
   const bot = mineflayer.createBot(BOT_CONFIG);
 
   bot.on('spawn', () => {
-    console.log('Бот успішно зайшов на сервер 1.21.11!');
+    console.log('Бот успішно зайшов на сервер zevy-smp!');
 
     if (jumpInterval) clearInterval(jumpInterval);
 
+    // Стрибок кожні 2 секунди (2000 мс)
     jumpInterval = setInterval(() => {
       bot.setControlState('jump', true);
       setTimeout(() => {
