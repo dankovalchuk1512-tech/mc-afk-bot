@@ -33,7 +33,7 @@ function createBot() {
     console.log('Бот зайшов на сервер. Виконую реєстрацію...');
 
     // Відправляємо /reg Qwdewfte Qwdewfte 3 рази з інтервалом у 2 секунди
-    const regTimes =;
+    const regTimes = new Array(2000, 4000, 6000);
     regTimes.forEach((delay, index) => {
       setTimeout(() => {
         bot.chat(`/reg ${BOT_PASSWORD} ${BOT_PASSWORD}`);
