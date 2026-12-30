@@ -9,6 +9,8 @@ const BOT_CONFIG = {
   version: '1.21.11'
 };
 
+const BOT_PASSWORD = 'Qwdewfte';
+
 // --- ВЕБСЕРВЕР ("БУДИЛЬНИК" ДЛЯ RENDER) ---
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,7 +30,22 @@ function createBot() {
   const bot = mineflayer.createBot(BOT_CONFIG);
 
   bot.on('spawn', () => {
-    console.log('Бот успішно зайшов на сервер zevy-smp!');
+    console.log('Бот зайшов на сервер. Виконую реєстрацію...');
+
+    // Відправляємо /reg Qwdewfte Qwdewfte 3 рази з інтервалом у 2 секунди
+    const regTimes =;
+    regTimes.forEach((delay, index) => {
+      setTimeout(() => {
+        bot.chat(`/reg ${BOT_PASSWORD} ${BOT_PASSWORD}`);
+        console.log(`Спроба реєстрації #${index + 1}: /reg ${BOT_PASSWORD} ${BOT_PASSWORD}`);
+      }, delay);
+    });
+
+    // На 8-й секунді відправляємо /login (для наступних перезаходів бота)
+    setTimeout(() => {
+      bot.chat(`/login ${BOT_PASSWORD}`);
+      console.log(`Відправлено вхід: /login ${BOT_PASSWORD}`);
+    }, 8000);
 
     if (jumpInterval) clearInterval(jumpInterval);
 
